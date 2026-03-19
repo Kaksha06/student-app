@@ -1,0 +1,54 @@
+const totalRecords = 15000;
+const recordsPerPage = 100;
+const totalPages = Math.ceil(totalRecords / recordsPerPage);
+
+const pagination = document.getElementById("pagination");
+
+let currentPage = 1;
+
+function renderPagination() {
+  pagination.innerHTML = "";
+
+  // Previous button
+  const prev = document.createElement("button");
+  prev.textContent = "Previous";
+  prev.onclick = () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderPagination();
+    }
+  };
+  pagination.appendChild(prev);
+
+
+  // Page numbers
+  for (let i = 1; i <= totalPages; i++) {
+    const li = document.createElement("li");
+    li.textContent = i;
+
+    if (i === currentPage) {
+      li.classList.add("active");
+    }
+
+    li.onclick = () => {
+      currentPage = i;
+      renderPagination();
+    };
+
+    pagination.appendChild(li);
+  }
+
+  
+  // Next button
+  const next = document.createElement("button");
+  next.textContent = "Next";
+  next.onclick = () => {
+    if (currentPage < totalPages) {
+      currentPage++;
+      renderPagination();
+    }
+  };
+  pagination.appendChild(next);
+}
+
+renderPagination();

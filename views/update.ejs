@@ -1,0 +1,23 @@
+<form action="/update" method="post">
+
+  <input type="hidden" name="id" value="<%= id %>">
+
+  <input type="text" name="fname" value="<%= first_name %>" placeholder="first_name" required />
+
+  <input type="text" name="lname" value="<%= last_name %>" placeholder="last_name" required />
+
+  <input type="radio" id="male" name="gender" value="male"
+  <%= gender === 'male' ? 'checked' : '' %> >Male
+
+  <input type="radio" id="female" name="gender" value="female"
+  <%= gender === 'female' ? 'checked' : '' %> >Female
+
+  <input type="email" name="email" value="<%= email %>" placeholder="email" required />
+
+  <input type="text" name="contact" value="<%= contact %>" placeholder="contact" required />
+
+  <input type="text" name="city" value="<%= city %>" placeholder="city" required />
+
+  <button type="submit">Update</button>
+
+</form>
