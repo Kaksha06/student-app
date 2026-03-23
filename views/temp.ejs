@@ -52,3 +52,23 @@ function renderPagination() {
 }
 
 renderPagination();
+
+
+
+
+
+
+
+const searchValue = req.query.search||""
+
+  const where = searchValue ? `where first_name like '${searchValue}%' OR last_name like '${searchValue}%' OR gender like '${searchValue}%' OR email like '${searchValue}%' OR contact like '${searchValue}%' OR city like '${searchValue}%'` :  "";
+
+  const allValues =
+    [
+      ...users.firstname,
+      ...users.lastname,
+      ...users.gender,
+      ...users.email,
+      ...users.contact,
+      ...users.city,
+    ].join(" ") || searchValue;
