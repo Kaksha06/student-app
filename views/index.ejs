@@ -99,6 +99,7 @@ tr:hover{
 <% Object.keys(student[0]).forEach(c => { %>
     <th><%= c %><a href="/?page=<%=currentPage%>&col=<%=c%>&order=<%= (c === col && order === 'ASC') ? 'DESC' : 'ASC'%>&search=<%= searchValue %>">&#8597</a></th>
 <% }) %>
+<th>edit</th>
 </tr>
 
 <% } else { %>
@@ -115,7 +116,7 @@ tr:hover{
 <td><%= s.first_name %></td>
 <td><%= s.last_name %></td>
 <td><%= s.gender %></td>
-<td><%= s.email %></td>`
+<td><%= s.email %></td>
 <td><%= s.contact %></td>
 <td><%= s.city %></td>
 <td>

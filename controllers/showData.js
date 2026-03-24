@@ -36,44 +36,6 @@ const displayData = (req, res) => {
   }
   console.log(users);
 
-
-// const searchQuery = `where firstname like ?`;
-//   db.query(
-//     `Select count(*) as total from student where first_name like "${searchValue}" `,
-//     (err, countResult) => {
-//       console.log(countResult);
-      
-//       const totalRows = countResult[0].total;
-//       console.log(totalRows);
-
-//       const totalPages = Math.ceil(totalRows / limit);
-//       console.log(totalPages);
-
-//        db.query(
-//         `Select * from student where first_name like "${searchValue}" order by ${col} ${order} limit ? offset ?`,
-//       // `Select * from student limit ? offset ?`,
-//         [limit, offset],
-//         (err, rows) => {
-//           if(err){
-//             res.send(`2nd query error ${err}`)
-//           }else{
-//              res.render("index", {
-//             student: rows,
-//             currentPage: page,
-//             totalPages: totalPages,
-//             totalRows: totalRows,
-//             col: col,
-//             order: order,
-//             searchValue: searchValue,
-//           });
-//           }
-         
-//         },
-//       );
-//     },
-//   );
-// };
-
 // export default displayData;
 let whereClause = "";
 let params = [];
